@@ -1,0 +1,333 @@
+table fReservas
+	lineageTag: b54fe0b5-4e38-4e36-a223-5481e43a449a
+
+	column nr-ord-produ
+		dataType: string
+		lineageTag: 6e7f49d4-38a9-4b92-a90b-826336d4ea1e
+		summarizeBy: none
+		sourceColumn: nr-ord-produ
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIM_ITEM_ID
+		dataType: string
+		lineageTag: d34f879e-5b50-46c5-b8f9-0d99e396bfe7
+		summarizeBy: none
+		sourceColumn: DIM_ITEM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt-reserva
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 55e82e82-3601-4654-bce5-1e78c20eb9dd
+		summarizeBy: none
+		sourceColumn: dt-reserva
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column quant-orig
+		dataType: double
+		lineageTag: ba8fee5e-5294-4318-b3f4-558577c69f6f
+		summarizeBy: sum
+		sourceColumn: quant-orig
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column un
+		dataType: string
+		lineageTag: 19e07074-4ccb-4721-9ed8-07c194910fe3
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column quant-atend
+		dataType: double
+		lineageTag: b1b1adc6-c8f1-4fee-be34-4ee23f04ba26
+		summarizeBy: sum
+		sourceColumn: quant-atend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quant-requis
+		dataType: double
+		lineageTag: ccf78bf6-d0ea-4514-907a-abf3d36b5627
+		summarizeBy: sum
+		sourceColumn: quant-requis
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column op-codigo
+		dataType: int64
+		formatString: 0
+		lineageTag: 1eee794f-a1a8-431c-b0af-75f2bcb96e2f
+		summarizeBy: sum
+		sourceColumn: op-codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod-depos
+		dataType: string
+		lineageTag: 58020988-d631-4be5-b0d8-571c890de6d5
+		summarizeBy: none
+		sourceColumn: cod-depos
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: int64
+		formatString: 0
+		lineageTag: a10c8e66-18d5-4b5c-b257-27a6e768b78c
+		summarizeBy: sum
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column quant-aloc
+		dataType: double
+		lineageTag: 76c65831-3c47-41bd-9760-122b237a9975
+		summarizeBy: sum
+		sourceColumn: quant-aloc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Saldo Estoque' = [Saldo Estoque]
+		lineageTag: bbb202eb-1e63-4e59-8f47-62c1854f109e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Saldo Ordem' = ```
+			
+			    [Saldo Ordem]
+			```
+		formatString: 0.00
+		lineageTag: 0950f251-24eb-4c1a-869a-9a3f738399f4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIM_ITEM_ID_CONSOLIDADO
+		dataType: string
+		lineageTag: 29d97d8e-b7d2-4cf4-a67b-eeb8ca755abe
+		summarizeBy: none
+		sourceColumn: DIM_ITEM_ID_CONSOLIDADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod-estabel
+		dataType: string
+		lineageTag: c4d1b67a-20e9-490f-9977-0d00ad68c003
+		summarizeBy: none
+		sourceColumn: cod-estabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ITEM_ESTAB
+		dataType: string
+		lineageTag: 2cf4aec5-c6b4-4feb-8a61-c741cd6028c6
+		summarizeBy: none
+		sourceColumn: ID_ITEM_ESTAB
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_ITEM
+		dataType: string
+		lineageTag: 6c0f8ec6-b2c6-4d70-90ba-77567c0213e8
+		summarizeBy: none
+		sourceColumn: DESC_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_PAI = RELATED(dOrdem[it-codigo])
+		lineageTag: b278bef6-5488-4fca-a608-cc1bac1fca5f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Situacao
+		dataType: string
+		lineageTag: e3f9f5a7-afcd-4f27-bdcc-e5ae73f7d978
+		summarizeBy: none
+		sourceColumn: Situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OP PAI' =
+			
+			RELATED(dOrdem[OP Nivel 1])
+		lineageTag: 3006d2f7-dce4-4b07-b256-31a322515fc4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALDO_ATENDER
+		dataType: double
+		lineageTag: 517e4883-6a36-41ee-a5be-40b413991aab
+		summarizeBy: sum
+		sourceColumn: SALDO_ATENDER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% Alocado' =
+			
+			IF(
+			    fReservas[Situação Atendido] = "Atendido Total", 1 ,
+			DIVIDE( fReservas[quant-aloc] , fReservas[SALDO_ATENDER] ,   0))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1826a460-22ff-48b1-a8f7-3994bef71eda
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Atendido' =
+			
+			IF(
+			    fReservas[Situacao] = "Pendente",
+			    DIVIDE( fReservas[quant-atend] , fReservas[quant-orig] ,   0),
+			    1)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 73bdae93-7f2f-4081-be54-be1d0ad2b970
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação Alocado' =
+			
+			SWITCH(
+			    TRUE(),
+			    fReservas[% Alocado] > 0 && fReservas[% Alocado] < 1, "Alocado Parcial",
+			    fReservas[% Alocado] >= 1, "Alocado Total",
+			    "Não Alocado")
+		lineageTag: e0bb490d-a1ff-4947-9244-0ca26b0562ab
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação Atendido' =
+			
+			SWITCH(
+			    TRUE(),
+			    fReservas[% Atendido] > 0 && fReservas[% Atendido] < 1, "Atendido Parcial",
+			    fReservas[% Atendido] >= 1, "Atendido Total",
+			    "Não Atendido")
+		lineageTag: 9e2ee566-4e31-4666-adf4-49201236d384
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OP NIVEL 3' =
+			
+			RELATED(dOrdem[OP Nivel 3])
+		lineageTag: c44aee2a-1162-4fe8-8fe4-e22883017fdb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valida Nivel 2' = ```
+			
+			IF( 
+			    [OP NIVEL 3] = fReservas[nr-ord-produ], "N", "S")
+			```
+		lineageTag: 21b2ba9a-e2c6-4ce1-8fdf-0351acfb6e40
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_OP_PAI_NIVEL3 =
+			
+			IF(
+			    fReservas[Valida Nivel 2] = "S",fReservas[OP NIVEL 3] & fReservas[ITEM_PAI],
+			    fReservas[OP NIVEL 3] & fReservas[DIM_ITEM_ID])
+		lineageTag: 964045c9-5f94-456f-b0d7-6b21472e0729
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtdeAtendida =
+			SWITCH(TRUE(),
+					//Se a quantidade atendida for maior que a original e diferença entre atendido total e requisitada for diferente de zero, então diminui o atendido do requisitado (Problema de coletor)
+					fReservas[quant-atend] > fReservas[quant-orig] && (fReservas[quant-atend] - fReservas[quant-requis]) <> 0, fReservas[quant-atend] - fReservas[quant-requis],
+					//Se a quantidade atendida for maior que a original, então considera que atendeu apenas o original e que não foi enviado nada a mais do que o solicitado
+					fReservas[quant-atend] > fReservas[quant-orig], fReservas[quant-orig],
+					fReservas[quant-atend]
+				)
+		lineageTag: c2e20b62-cad0-4a9a-9882-4208b9d4659d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fReservas = m
+		mode: import
+		queryGroup: FATO
+		source = ```
+				let
+				    Fonte = Sql.Database(Servidor, Banco, [Query="SELECT [nr-ord-produ]#(lf)      ,r.[DIM_ITEM_ID]#(lf)      ,[dt-reserva]#(lf)      ,[quant-orig]#(lf)      ,[un]#(lf)      ,[quant-atend]#(lf)      ,[quant-requis]#(lf)      ,[op-codigo]#(lf)      ,[cod-depos]#(lf)      ,[estado]#(lf)      ,[quant-aloc]#(lf)      ,CONCAT(r.DIM_ITEM_ID, ' - ', i.NM_ITEM) as 'DESC_ITEM'#(lf)  FROM [idba_komatsu].[dbo].[FATO_RESERVAS_OP] as R#(lf)  left join DIM_ITEM_BI as I on i.DIM_ITEM_ID = r.DIM_ITEM_ID#(lf)"]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"nr-ord-produ", type text}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado", "DIM_ITEM_ID_CONSOLIDADO", each if Text.End([DIM_ITEM_ID],6)="-USE-C" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-6)
+				    else if Text.End([DIM_ITEM_ID],5)="E-KI-" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-5)
+				    else if Text.End([DIM_ITEM_ID],5)="-KI-C" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-5)
+				    else if Text.End([DIM_ITEM_ID],5)="-USEC" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-5)
+				    else if Text.End([DIM_ITEM_ID],5)="-LM-C" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-5)
+				    else if Text.End([DIM_ITEM_ID],4)="-USE" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)
+				    else if Text.End([DIM_ITEM_ID],4)="USEC" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)	
+				    else if Text.End([DIM_ITEM_ID],4)="-XCC" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)
+				    else if Text.End([DIM_ITEM_ID],4)="EKIC" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)
+				    else if Text.End([DIM_ITEM_ID],4)="KI-C" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)
+				    else if Text.End([DIM_ITEM_ID],4)="-KIC" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)
+				    else if Text.End([DIM_ITEM_ID],4)="-KI-" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)
+				    else if Text.End([DIM_ITEM_ID],4)="E-KI" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)
+				    else if Text.End([DIM_ITEM_ID],4)="-SUZ" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)
+				    else if Text.End([DIM_ITEM_ID],4)="-GAR" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)
+				    else if Text.End([DIM_ITEM_ID],4)="LM-C" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)
+				    else if Text.End([DIM_ITEM_ID],4)="-LMC" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-4)
+				    else if Text.End([DIM_ITEM_ID],3)="-XC" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-3)
+				    else if Text.End([DIM_ITEM_ID],3)="LMC" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-3)
+				    else if Text.End([DIM_ITEM_ID],3)="KIC" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-3)
+				    else if Text.End([DIM_ITEM_ID],3)="E-C" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-3)
+					else if Text.End([DIM_ITEM_ID],3)="-LM" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-3)
+				    else if Text.End([DIM_ITEM_ID],3)="-IM" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-3)
+				    else if Text.End([DIM_ITEM_ID],3)="-AB" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-3)
+				    else if Text.End([DIM_ITEM_ID],3)="-KI" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-3)
+				    else if Text.End([DIM_ITEM_ID],2)="-C" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-2)
+				    else if Text.End([DIM_ITEM_ID],2)="-E" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-2)
+					else if Text.End([DIM_ITEM_ID],1)="E" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-1)
+					else if Text.End([DIM_ITEM_ID],1)= "e"  then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-1)
+				    else if Text.End([DIM_ITEM_ID],1)="C" then Text.Start([DIM_ITEM_ID],Text.Length([DIM_ITEM_ID])-1)
+				    else [DIM_ITEM_ID]),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada",{{"DIM_ITEM_ID_CONSOLIDADO", type text}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado1", {"nr-ord-produ"}, fOrdem_Producao, {"nr-ord-produ"}, "fOrdem_Producao", JoinKind.LeftOuter),
+				    #"fOrdem_Producao Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "fOrdem_Producao", {"cod-estabel"}, {"cod-estabel"}),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"fOrdem_Producao Expandido", "ID_ITEM_ESTAB", each Text.Combine({[#"cod-estabel"], [DIM_ITEM_ID]}, ""), type text),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Coluna Mesclada Inserida", "Situacao", each if [estado] = 1 then "Pendente" else "Finalizada"),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Coluna Condicional Adicionada", each ([#"cod-estabel"] <> null)),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"Situacao", type text}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Tipo Alterado2", "SALDO_ATENDER", each if [estado] = 1 then [#"quant-orig"] -[#"quant-atend"] else 0),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"SALDO_ATENDER", type number}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado3",null,0,Replacer.ReplaceValue,{"quant-aloc"}),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Valor Substituído",{{"dt-reserva", type date}})
+				in
+				    #"Tipo Alterado4"
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

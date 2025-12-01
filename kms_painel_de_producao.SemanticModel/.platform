@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "kms_painel_de_producao"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "31d68e64-970c-4d2f-b5ed-f36e1066d8ce"
+  }
+}

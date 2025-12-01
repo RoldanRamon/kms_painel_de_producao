@@ -1,0 +1,66 @@
+table xModelosPivato
+	lineageTag: 97279ca0-8854-4621-8f72-003b789341e5
+
+	column EQF
+		dataType: string
+		lineageTag: 150e66f3-5c6c-4ee2-b4a8-d17af98dcc7d
+		summarizeBy: none
+		sourceColumn: EQF
+
+		annotation SummarizationSetBy = Automatic
+
+	column OF
+		dataType: string
+		lineageTag: 4d90bdba-24c0-45f0-807f-5ca3e9df5b19
+		summarizeBy: none
+		sourceColumn: OF
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customers
+		dataType: string
+		lineageTag: 15e42755-8bcf-44c6-8034-f378ee9f7d1e
+		summarizeBy: none
+		sourceColumn: Customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column Model
+		dataType: string
+		lineageTag: 0b845169-64f1-4526-b8ed-81a37101f90a
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chassi
+		dataType: string
+		lineageTag: ff82b809-6ded-4230-b704-fc108a031e22
+		summarizeBy: none
+		sourceColumn: Chassi
+
+		annotation SummarizationSetBy = Automatic
+
+	partition xModelosPivato = m
+		mode: import
+		queryGroup: DIM
+		source =
+				let
+				    Fonte = SharePoint.Files("https://komatsuforest.sharepoint.com/sites/BIKFBR-Produo", [ApiVersion = 15]),
+				    #"Lista Base Equipamentos Power BI Producao xlsx_https://komatsuforest sharepoint com/sites/BIKFBR-Produo/Delade dokument/General/" = Fonte{[Name="Lista Base Equipamentos Power BI Producao.xlsx",#"Folder Path"="https://komatsuforest.sharepoint.com/sites/BIKFBR-Produo/Delade dokument/General/"]}[Content],
+				    #"Pasta de Trabalho Importada do Excel" = Excel.Workbook(#"Lista Base Equipamentos Power BI Producao xlsx_https://komatsuforest sharepoint com/sites/BIKFBR-Produo/Delade dokument/General/"),
+				    Planilha1_Sheet = #"Pasta de Trabalho Importada do Excel"{[Item="Planilha1",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Planilha1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"EQF", type text}, {"OF", type text}, {"Customers", type text}, {"Model", type text}, {"Chassi", type text}, {"Column6", type any}, {"Column7", type any}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}, {"Column19", type any}, {"Column20", type any}, {"Column21", type any}, {"Column22", type any}, {"Column23", type any}, {"Column24", type any}, {"Column25", type any}, {"Column26", type any}, {"Column27", type any}, {"Column28", type any}, {"Column29", type any}, {"Column30", type any}, {"Column31", type any}, {"Column32", type any}}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Tipo Alterado",{"Chassi", "Model", "Customers", "OF", "EQF"}),
+				    #"Texto em Maiúscula" = Table.TransformColumns(#"Outras Colunas Removidas",{{"Chassi", Text.Upper, type text}, {"Model", Text.Upper, type text}, {"Customers", Text.Upper, type text}, {"OF", Text.Upper, type text}, {"EQF", Text.Upper, type text}}),
+				    #"Texto Aparado" = Table.TransformColumns(#"Texto em Maiúscula",{{"Chassi", Text.Trim, type text}, {"Model", Text.Trim, type text}, {"Customers", Text.Trim, type text}, {"OF", Text.Trim, type text}, {"EQF", Text.Trim, type text}}),
+				    #"Texto Limpo" = Table.TransformColumns(#"Texto Aparado",{{"Chassi", Text.Clean, type text}, {"Model", Text.Clean, type text}, {"Customers", Text.Clean, type text}, {"OF", Text.Clean, type text}, {"EQF", Text.Clean, type text}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Texto Limpo")
+				in
+				    #"Duplicatas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

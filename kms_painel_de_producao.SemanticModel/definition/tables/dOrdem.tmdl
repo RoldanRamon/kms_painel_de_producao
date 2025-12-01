@@ -1,0 +1,160 @@
+table dOrdem
+	lineageTag: b4f50207-9c43-4702-8874-0f0b13e9b24c
+
+	column nr-ord-produ
+		dataType: string
+		lineageTag: 912efc9c-435f-440b-8c77-bfabaf0e943c
+		summarizeBy: none
+		sourceColumn: nr-ord-produ
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OP Nivel 2'
+		dataType: string
+		lineageTag: 31a013f5-d32e-43ee-80ed-e14736ec99b4
+		summarizeBy: none
+		sourceColumn: OP Nivel 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column it-codigo
+		dataType: string
+		lineageTag: bb7e11b8-4ae2-4363-84e3-beb24ff96c7b
+		summarizeBy: none
+		sourceColumn: it-codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATH = PATH(dOrdem[nr-ord-produ], dOrdem[OP Nivel 2])
+		lineageTag: 490c79ce-5d6d-4792-a11e-e5ea0641767c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OP Nivel 1' = LEFT(dOrdem[PATH],6)
+		lineageTag: c97f1fe1-f186-4e71-8b17-534f4834eae1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Atendido' = [% Atendido Reserva]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a3980f01-7942-4f97-a19b-e0125ab72550
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ITEM PAI' =
+			
+			LOOKUPVALUE(fOrdem_Producao[it-codigo],fOrdem_Producao[nr-ord-produ],dOrdem[OP Nivel 1])
+		lineageTag: e6f6a230-c876-49ba-9aae-ed06b9eb7a30
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Atendido Geral' = ```
+			
+			CALCULATE(
+			        AVERAGEX(dOrdem,dOrdem[% Atendido]),
+			        ALLEXCEPT(dOrdem,dOrdem[OP Nivel 1]))
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 51ff5f0f-ce25-4f62-8bfd-69c438f8fa5c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OP Nivel 3' =
+			
+			VAR v1 = left(dOrdem[PATH],13)
+			VAR v2 = RIGHT(v1,6)
+			
+			RETURN
+			v2
+		lineageTag: 1a27a4a7-4a01-4a58-b8a0-b5627bdd5996
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column EQ = RELATED(fOrdem_Producao[EQ])
+		lineageTag: 45a0ff47-c0bd-46e6-856c-d775cc3416a3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chassi
+		dataType: string
+		lineageTag: c55bce02-aa79-4e96-a944-7fb53b97cf33
+		summarizeBy: none
+		sourceColumn: Chassi
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modelo
+		dataType: string
+		lineageTag: 8dde9af5-e22f-4a4d-bbdc-c37e71e27dfb
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: 91f7e505-898d-4311-b3c6-c7af2dd1a1c7
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod-estabel
+		dataType: string
+		lineageTag: 4d41b4e5-248b-4805-8df2-347550678785
+		summarizeBy: none
+		sourceColumn: cod-estabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod-depos
+		dataType: string
+		lineageTag: b98332ac-00d2-45bb-9d06-c6df7baa10c8
+		summarizeBy: none
+		sourceColumn: cod-depos
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTADO
+		dataType: string
+		lineageTag: ea87484e-7ab5-49d7-a46f-ea74e661a16f
+		summarizeBy: none
+		sourceColumn: ESTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dOrdem = m
+		mode: import
+		queryGroup: DIM
+		source =
+				let
+				    Fonte = Sql.Database(Servidor, Banco, [Query="SELECT [nr-ord-produ]      #(lf)      ,[op_pai]#(lf)      ,[it-codigo]#(lf)      ,[cod-estabel]#(lf)      ,[cod-depos]#(lf)      ,CASE WHEN [estado] = 1 THEN 'Não iniciada' ELSE#(lf)            CASE WHEN [estado] = 2 THEN 'Liberada' ELSE#(lf)                 CASE WHEN [estado] = 3 THEN 'Reservada' ELSE#(lf)                        CASE WHEN [estado] = 4 THEN 'Separada' ELSE#(lf)                            CASE WHEN [estado] = 5 THEN 'Requisitada' ELSE#(lf)                                CASE WHEN [estado] = 6 THEN 'Iniciada' ELSE#(lf)                                    CASE WHEN [estado] = 7 THEN 'Finalizada' ELSE#(lf)                                        CASE WHEN [estado] = 8 THEN 'Terminada' ELSE#(lf)                                        null#(lf)                                        END#(lf)                                    END#(lf)                                END#(lf)                            END#(lf)                        END#(lf)                 END#(lf)            END#(lf)       END AS ESTADO#(lf)#(lf)  FROM [idba_komatsu].[dbo].[FATO_ORDEM_PRODUCAO]"]),
+				    #"Linhas Classificadas" = Table.Sort(Fonte,{{"nr-ord-produ", Order.Descending}}),
+				    #"Linhas Filtradas3" = Table.SelectRows(#"Linhas Classificadas", each [#"nr-ord-produ"] > 290000),
+				    #"Linhas Filtradas4" = Table.SelectRows(#"Linhas Filtradas3", each [op_pai] > 290000 or [op_pai] = null),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Filtradas4",{{"nr-ord-produ", type text}, {"op_pai", type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each [op_pai] <> "289003"),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Linhas Filtradas", each [op_pai] <> "287294"),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"Linhas Filtradas1", each [op_pai] <> "291291"),
+				    #"Linhas Filtradas5" = Table.SelectRows(#"Linhas Filtradas2", each [op_pai] <> "291489"),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Filtradas5",{{"op_pai", "OP Nivel 2"}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Colunas Renomeadas", {"nr-ord-produ"}),
+				    #"Linhas Filtradas6" = Table.SelectRows(#"Duplicatas Removidas", each [OP Nivel 2] <> "297413"),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Linhas Filtradas6", {"nr-ord-produ"}, xModelosPivato, {"OF"}, "xModelosPivato", JoinKind.LeftOuter),
+				    #"xModelosPivato Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "xModelosPivato", {"Chassi", "Model", "Customers"}, {"Chassi", "Model", "Customers"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"xModelosPivato Expandido",{{"Customers", "Cliente"}, {"Model", "Modelo"}})
+				in
+				    #"Colunas Renomeadas1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

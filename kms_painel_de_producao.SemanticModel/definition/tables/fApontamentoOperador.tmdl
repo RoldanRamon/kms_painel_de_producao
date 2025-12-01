@@ -1,0 +1,337 @@
+table fApontamentoOperador
+	lineageTag: 09f9248c-af9b-4fcb-9ef3-64f78b28f0a9
+
+	column NR_REPORTE
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c1559a3-5988-40f9-a6b8-490e3b14806a
+		summarizeBy: sum
+		sourceColumn: NR_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NR_ORD_PRODU
+		dataType: string
+		lineageTag: f4dbcf35-1c6f-4c82-995c-938230ffebc7
+		summarizeBy: none
+		sourceColumn: NR_ORD_PRODU
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_OPERADOR
+		dataType: string
+		lineageTag: 5b83eb40-ab9f-46c4-bae4-0478e7f060e8
+		summarizeBy: none
+		sourceColumn: COD_OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column HRS_DESCONTADAS
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 86f3d3b7-caad-46f0-999d-da6be57ee528
+		summarizeBy: none
+		sourceColumn: HRS_DESCONTADAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column VALOR_HORA
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: ecddc8b4-fd36-4c5a-aeda-f8ac19d38c72
+		summarizeBy: sum
+		sourceColumn: VALOR_HORA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column HORAS_CALCULADAS
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 039d1e76-d2fb-493c-8db9-ed68a07d9b6a
+		summarizeBy: none
+		sourceColumn: HORAS_CALCULADAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column NUMERO_ORDEM
+		dataType: int64
+		formatString: 0
+		lineageTag: f5a7c58a-5516-4a7f-ad1e-de59574a34c4
+		summarizeBy: sum
+		sourceColumn: NUMERO_ORDEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_SEQ_REP
+		dataType: int64
+		formatString: 0
+		lineageTag: e4aeb225-d24a-4932-8cbd-cc98cde577cc
+		summarizeBy: sum
+		sourceColumn: NUM_SEQ_REP
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMERO_ORDEM_OCIOSA
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d51fe0d-838c-486c-9b17-61db45a03464
+		summarizeBy: sum
+		sourceColumn: NUMERO_ORDEM_OCIOSA
+
+		annotation SummarizationSetBy = Automatic
+
+	column HRS_OCIOSAS
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 5d340929-b6cd-4e26-a095-06381edf0e26
+		summarizeBy: none
+		sourceColumn: HRS_OCIOSAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column VALOR_HORA_EXTRA
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: eaba330a-931f-4f1c-b19c-27e710546504
+		summarizeBy: sum
+		sourceColumn: VALOR_HORA_EXTRA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column HORAS_EXTRA
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 24149804-eef4-442a-9f39-95a25e841c9c
+		summarizeBy: none
+		sourceColumn: HORAS_EXTRA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column FATOR_HORA_EXTRA
+		dataType: double
+		lineageTag: 667984fd-61f3-429b-8c35-c6333e567420
+		summarizeBy: sum
+		sourceColumn: FATOR_HORA_EXTRA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_HORA_FERIADO
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 13d9a64d-6075-4e90-a300-6635ccdd3a50
+		summarizeBy: sum
+		sourceColumn: VALOR_HORA_FERIADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column HORAS_FERIADO
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 5887d53c-eede-41c2-b21b-388896e7f451
+		summarizeBy: none
+		sourceColumn: HORAS_FERIADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column FATOR_HORA_FERIADO
+		dataType: double
+		lineageTag: 5477842e-144b-4e70-9483-8a91462d11d2
+		summarizeBy: sum
+		sourceColumn: FATOR_HORA_FERIADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HORAS_NORMAIS
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 0341c340-e6a4-43c0-a391-bed7864648d1
+		summarizeBy: none
+		sourceColumn: HORAS_NORMAIS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Horas_Normais_Decimal = ```
+			
+			VAR vHora = 
+			IF(
+			    LEFT(fApontamentoOperador[HORAS_NORMAIS],2) <> BLANK(),
+			    LEFT(fApontamentoOperador[HORAS_NORMAIS],2),
+			    "0"
+			)
+			VAR vMinuto =
+			IF(
+			    RIGHT(fApontamentoOperador[HORAS_NORMAIS],5) <> BLANK(),
+			    RIGHT(fApontamentoOperador[HORAS_NORMAIS],5),
+			    "0"
+			)
+			
+			VAR vMinutoFinal = LEFT(vMinuto,2)/60
+			
+			return
+			  IF(
+			     fApontamentoOperador[NUMERO_ORDEM] <> 0, 
+			     vHora + vMinutoFinal,
+			     0)
+			```
+		formatString: 0.0
+		lineageTag: e872a0f4-8fc7-46ba-9f02-4fb1b6435569
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horas_Extra_Decimal = ```
+			
+			VAR vHora = LEFT(fApontamentoOperador[HORAS_EXTRA],2)
+			VAR vMinuto = RIGHT(fApontamentoOperador[HORAS_EXTRA],5)
+			VAR vMinutoFinal = LEFT(vMinuto,2)/60
+			
+			return
+			  IF(
+			     fApontamentoOperador[NUMERO_ORDEM] <> 0, 
+			     vHora + vMinutoFinal,
+			     0)
+			```
+		formatString: #,0.0
+		lineageTag: 256d5ad7-5526-46c5-accd-4eeb5c04083f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horas_Ociosas_Decimal = ```
+			
+			VAR vHora = LEFT(fApontamentoOperador[HRS_OCIOSAS],2)
+			VAR vMinuto = RIGHT(fApontamentoOperador[HRS_OCIOSAS],5)
+			VAR vMinutoFinal = LEFT(vMinuto,2)/60
+			
+			return
+			  IF(
+			     fApontamentoOperador[NUMERO_ORDEM] <> 0, 
+			     vHora + vMinutoFinal,
+			     0)
+			```
+		formatString: 0.0
+		lineageTag: abba1b16-da6e-41a2-9b22-0141fa99b17b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Horas_Feriado_Decimal = ```
+			
+			VAR vHora = LEFT(fApontamentoOperador[HORAS_FERIADO],2)
+			VAR vMinuto = RIGHT(fApontamentoOperador[HORAS_FERIADO],5)
+			VAR vMinutoFinal = LEFT(vMinuto,2)/60
+			
+			return
+			  IF(
+			     fApontamentoOperador[NUMERO_ORDEM] <> 0, 
+			     vHora + vMinutoFinal,
+			     0)
+			```
+		formatString: 0.0
+		lineageTag: 684b34e1-26da-431e-ab7c-f362c5ce45e3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'dOperador.NOME_ABREV'
+		dataType: string
+		lineageTag: 8e04f0f3-5c78-49fa-890c-bcc29176319a
+		summarizeBy: none
+		sourceColumn: dOperador.NOME_ABREV
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Hora_normal = fApontamentoOperador[Horas_Normais_Decimal] * fApontamentoOperador[VALOR_HORA]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 3b9c2ffa-959c-4529-80b6-38cef4d0bc3e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Total_Hora_Extra = fApontamentoOperador[Horas_Extra_Decimal] * fApontamentoOperador[VALOR_HORA_EXTRA]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: a8291b62-30f5-4e30-befe-6c4cfa1f8186
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Total_Hora_Feriado = fApontamentoOperador[Horas_Feriado_Decimal] * fApontamentoOperador[VALOR_HORA_FERIADO]
+		lineageTag: 503f7fe0-be55-464f-aadb-56c3de20dda7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATA_REPORTE
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 815551e4-ee28-4037-b9bd-827dffb98169
+		summarizeBy: none
+		sourceColumn: DATA_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TOTAL_HORAS_REPORTE
+		dataType: double
+		lineageTag: a3a7700f-b076-43ad-b7bf-b76e4369d380
+		summarizeBy: sum
+		sourceColumn: TOTAL_HORAS_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dias = [Qtde Dias Trab.]
+		lineageTag: 421b8d2d-faf7-4976-95e5-693bfba2fedc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fApontamentoOperador = m
+		mode: import
+		queryGroup: FATO
+		source =
+				let
+				    Fonte = Sql.Database(Servidor, Banco, [Query="SELECT DISTINCT [NR_REPORTE]#(lf)      ,[NR_ORD_PRODU]#(lf)      ,[COD_OPERADOR]#(lf)      ,[HRS_DESCONTADAS]#(lf)      ,[VALOR_HORA]#(lf)      ,SUBSTRING([HORAS_CALCULADAS],1,6) AS ""HORAS_CALCULADAS""#(lf)      ,[NUMERO_ORDEM]#(lf)      ,[NUM_SEQ_REP]#(lf)      ,[NUMERO_ORDEM_OCIOSA]#(lf)      ,SUBSTRING([HRS_OCIOSAS],1,6) AS ""HRS_OCIOSAS""#(lf)      ,[VALOR_HORA_EXTRA]#(lf)      ,[HORAS_EXTRA]#(lf)      ,[FATOR_HORA_EXTRA]#(lf)      ,[VALOR_HORA_FERIADO]#(lf)      ,[HORAS_FERIADO]#(lf)      ,[FATOR_HORA_FERIADO]#(lf)      ,[HORAS_NORMAIS]#(lf)      ,[DATA_REPORTE]#(lf)      ,[TOTAL_HORAS_REPORTE]#(lf)  FROM [idba_komatsu].[dbo].[FATO_APONTAMENTO_OPERADOR]"]),
+				    #"Linhas Classificadas" = Table.Sort(Fonte,{{"HORAS_NORMAIS", Order.Descending}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Classificadas",{{"HORAS_NORMAIS", type time}, {"HORAS_EXTRA", type time}, {"HRS_OCIOSAS", type time}, {"HORAS_CALCULADAS", type time}, {"HRS_DESCONTADAS", type time}, {"HORAS_FERIADO", type time}}),
+				    #"Consultas Mescladas" = Table.NestedJoin(#"Tipo Alterado", {"COD_OPERADOR"}, dOperador, {"COD_OPERADOR"}, "dOperador", JoinKind.LeftOuter),
+				    #"dOperador Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "dOperador", {"NOME_ABREV"}, {"dOperador.NOME_ABREV"})
+				in
+				    #"dOperador Expandido"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,345 @@
+table fApontamento
+	lineageTag: 10601771-9c2a-4ada-9fd6-cfb29df356a3
+
+	column NR_ORD_PRODU
+		dataType: string
+		lineageTag: 9a12e291-d86a-4050-a07f-0518e0f68c1a
+		summarizeBy: none
+		sourceColumn: NR_ORD_PRODU
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_SPLIT_OPERAC
+		dataType: int64
+		formatString: 0
+		lineageTag: b61d6d9c-7c36-45ad-acd1-a1d218069a8f
+		summarizeBy: sum
+		sourceColumn: NUM_SPLIT_OPERAC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_SEQ_REP
+		dataType: int64
+		formatString: 0
+		lineageTag: d75babb0-db9f-44b0-8973-3f80b66ee900
+		summarizeBy: sum
+		sourceColumn: NUM_SEQ_REP
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CTRAB
+		dataType: string
+		lineageTag: ef906f98-3654-4bb3-91db-ce66bac96296
+		summarizeBy: none
+		sourceColumn: COD_CTRAB
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_OPERAC_REPTDA
+		dataType: double
+		lineageTag: 597e75ff-1ba7-41e8-9a6d-3cd1b114a226
+		summarizeBy: sum
+		sourceColumn: QTD_OPERAC_REPTDA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_OPERAC_REFGDA
+		dataType: double
+		lineageTag: 9d98ddc9-1c3a-4fcf-bdf1-befce537a390
+		summarizeBy: sum
+		sourceColumn: QTD_OPERAC_REFGDA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_OPERAC_RETRAB
+		dataType: double
+		lineageTag: 19872d50-2cfc-49f3-8a9c-08ddabefac5c
+		summarizeBy: sum
+		sourceColumn: QTD_OPERAC_RETRAB
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_OPERAC_APROV
+		dataType: double
+		lineageTag: 06cf21dd-7439-46df-918d-212cc4fb17a9
+		summarizeBy: sum
+		sourceColumn: QTD_OPERAC_APROV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DAT_INIC_REPORTE
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3fbcfcf9-e3ea-4a40-9bd9-7d16a352fa2f
+		summarizeBy: none
+		sourceColumn: DAT_INIC_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column QTD_SEGS_INIC_REPORTE
+		dataType: int64
+		formatString: 0
+		lineageTag: 4caf450c-0ff5-4032-b997-f4dd772fc141
+		summarizeBy: sum
+		sourceColumn: QTD_SEGS_INIC_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_FIM_REPORTE
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: afd76040-6ed8-42dd-8ded-8b5098dd0f8c
+		summarizeBy: none
+		sourceColumn: DAT_FIM_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column QTD_SEGS_FIM_REPORTE
+		dataType: int64
+		formatString: 0
+		lineageTag: 7edaee1e-e5c6-4efc-a75b-bf6c1d0d550d
+		summarizeBy: sum
+		sourceColumn: QTD_SEGS_FIM_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_TEMPO_REPORTE
+		dataType: double
+		lineageTag: 2513f177-bab8-4a00-a300-51aed5c83880
+		summarizeBy: sum
+		sourceColumn: QTD_TEMPO_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_TEMPO_EXTRA
+		dataType: double
+		lineageTag: a8586990-7e1f-4ea6-9bc1-ad78186e2322
+		summarizeBy: sum
+		sourceColumn: QTD_TEMPO_EXTRA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_TEMPO_PARADA
+		dataType: double
+		lineageTag: 2fc469b2-d0b6-4236-bb5f-eac23805a277
+		summarizeBy: sum
+		sourceColumn: QTD_TEMPO_PARADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COD_EQUIPE
+		dataType: string
+		lineageTag: 13e17a36-9d79-4fc5-8095-e1e8fe5cc91c
+		summarizeBy: none
+		sourceColumn: COD_EQUIPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_TEMPO_MOD
+		dataType: double
+		lineageTag: e3c5302e-bbeb-4b27-ae4d-6e8abc6ce381
+		summarizeBy: sum
+		sourceColumn: QTD_TEMPO_MOD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NUM_TURNO
+		dataType: int64
+		formatString: 0
+		lineageTag: aaddf3a0-5fee-4d65-849d-85466bdd97f5
+		summarizeBy: sum
+		sourceColumn: NUM_TURNO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_ULT_ATUALIZ
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6a5e124c-8af1-4690-820a-abd06af97cb4
+		summarizeBy: none
+		sourceColumn: DAT_ULT_ATUALIZ
+
+		annotation SummarizationSetBy = Automatic
+
+	column HRA_ULT_ATUALIZ
+		dataType: string
+		lineageTag: 1f6e5fca-7269-4b30-ac55-18c235dfd7cf
+		summarizeBy: none
+		sourceColumn: HRA_ULT_ATUALIZ
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_USUAR_ULT_ATUALIZ
+		dataType: string
+		lineageTag: c2ebca2d-2973-425a-9581-698471760309
+		summarizeBy: none
+		sourceColumn: COD_USUAR_ULT_ATUALIZ
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_REFER_INIC_REP
+		dataType: string
+		lineageTag: dd4e3ff3-e2c7-41f5-a792-4a668662abb8
+		summarizeBy: none
+		sourceColumn: VAL_REFER_INIC_REP
+
+		annotation SummarizationSetBy = Automatic
+
+	column VAL_REFER_FIM_REP
+		dataType: string
+		lineageTag: 3e67a5a5-5b5d-4856-ad79-5e1dd4fcf1af
+		summarizeBy: none
+		sourceColumn: VAL_REFER_FIM_REP
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_OPERADOR
+		dataType: string
+		lineageTag: 6889a913-fe90-45bd-abae-812ed7dc3f47
+		summarizeBy: none
+		sourceColumn: COD_OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CONTADOR_INIC
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b888bb9-0506-4934-aaf9-c65594e22f97
+		summarizeBy: sum
+		sourceColumn: NUM_CONTADOR_INIC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CONTADOR_FIM
+		dataType: int64
+		formatString: 0
+		lineageTag: 92a4f14d-5e66-4714-a6ec-31c85c487e8e
+		summarizeBy: sum
+		sourceColumn: NUM_CONTADOR_FIM
+
+		annotation SummarizationSetBy = Automatic
+
+	column NR_REPORTE
+		dataType: int64
+		formatString: 0
+		lineageTag: f530c8a4-76d8-42ea-989b-676fba4b61c1
+		summarizeBy: sum
+		sourceColumn: NR_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_MIN_REPORTE =
+			
+			CALCULATE(
+			        MIN(fApontamento[DAT_INIC_REPORTE]), ALLEXCEPT(fApontamento, fApontamento[NR_ORD_PRODU])
+			    )
+		formatString: Short Date
+		lineageTag: 1cd09b91-b8e9-4809-bc0c-36da0f857959
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column it-codigo
+		dataType: string
+		lineageTag: 2adea274-e518-4f9d-a92f-fd5fafb28f37
+		summarizeBy: none
+		sourceColumn: it-codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_HORA
+		dataType: double
+		lineageTag: 9e755556-f3d0-4e7e-a5b7-314707dff6f0
+		summarizeBy: sum
+		sourceColumn: VALOR_HORA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_HORA_EXTRA
+		dataType: double
+		lineageTag: cbb82d4a-0ccb-42c6-a20a-a2259eaa65a3
+		summarizeBy: sum
+		sourceColumn: VALOR_HORA_EXTRA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_HORA_FERIADO
+		dataType: double
+		lineageTag: 1b7306a6-6143-40f5-8f84-228a870545f4
+		summarizeBy: sum
+		sourceColumn: VALOR_HORA_FERIADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_HORA_BI =
+			
+			RELATED(fValoresOperador[VALOR_HORA])
+		lineageTag: 48c68d5f-83e1-480f-884f-70b3e9f859ad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_EXTRA_BI =
+			
+			RELATED(fValoresOperador[VALOR_HORA_EXTRA])
+		lineageTag: 88140994-ddb4-47af-9ca8-10df303e7f66
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DIAS_OP = ```
+			
+			VAR vDataMin = CALCULATE(MIN(fApontamento[DAT_INIC_REPORTE]), ALLEXCEPT(fApontamento, fApontamento[NR_ORD_PRODU]))
+			VAR vDataMax = CALCULATE(MAX(fApontamento[DAT_INIC_REPORTE]), ALLEXCEPT(fApontamento, fApontamento[NR_ORD_PRODU]))
+			RETURN
+			DATEDIFF(vDataMin,vDataMax,DAY)
+			
+			```
+		formatString: 0
+		lineageTag: b39c0029-ffd2-42a0-9207-2dc29cf2ea40
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fApontamento = m
+		mode: import
+		queryGroup: FATO
+		source =
+				let
+				    Fonte = Sql.Database(Servidor, Banco, [Query="SELECT A.[NR_ORD_PRODU]#(lf)      ,A.[NUM_SPLIT_OPERAC]#(lf)      ,A.[NUM_SEQ_REP]#(lf)      ,A.[COD_CTRAB]#(lf)      ,[QTD_OPERAC_REPTDA]#(lf)      ,[QTD_OPERAC_REFGDA]#(lf)      ,[QTD_OPERAC_RETRAB]#(lf)      ,[QTD_OPERAC_APROV]#(lf)      ,[DAT_INIC_REPORTE]#(lf)      ,[QTD_SEGS_INIC_REPORTE]#(lf)      ,[DAT_FIM_REPORTE]#(lf)      ,[QTD_SEGS_FIM_REPORTE]#(lf)      ,[QTD_TEMPO_REPORTE]#(lf)      ,[QTD_TEMPO_EXTRA]#(lf)      ,[QTD_TEMPO_PARADA]#(lf)      ,[COD_EQUIPE]#(lf)      ,[QTD_TEMPO_MOD]#(lf)      ,[NUM_TURNO]#(lf)      ,[DAT_ULT_ATUALIZ]#(lf)      ,[HRA_ULT_ATUALIZ]#(lf)      ,[COD_USUAR_ULT_ATUALIZ]#(lf)      ,[VAL_REFER_INIC_REP]#(lf)      ,[VAL_REFER_FIM_REP]#(lf)      ,A.[COD_OPERADOR]#(lf)      ,[NUM_CONTADOR_INIC]#(lf)      ,[NUM_CONTADOR_FIM]#(lf)      ,A.[NR_REPORTE]#(lf)      ,O.[it-codigo]#(lf)      ,FAO.VALOR_HORA#(lf)      ,FAO.VALOR_HORA_EXTRA#(lf)      ,FAO.VALOR_HORA_FERIADO#(lf)FROM [idba_komatsu].[dbo].[FATO_ORDEM_APONTAMENTO] AS A#(lf)LEFT JOIN FATO_ORDEM_PRODUCAO AS O ON O.[nr-ord-produ] = A.NR_ORD_PRODU#(lf)LEFT JOIN FATO_APONTAMENTO_OPERADOR AS FAO ON (FAO.NR_ORD_PRODU = A.NR_ORD_PRODU AND FAO.COD_OPERADOR = A.COD_EQUIPE)#(lf)GROUP BY  A.[NR_ORD_PRODU]#(lf)      ,A.[NUM_SPLIT_OPERAC]#(lf)      ,A.[NUM_SEQ_REP]#(lf)      ,A.[COD_CTRAB]#(lf)      ,[QTD_OPERAC_REPTDA]#(lf)      ,[QTD_OPERAC_REFGDA]#(lf)      ,[QTD_OPERAC_RETRAB]#(lf)      ,[QTD_OPERAC_APROV]#(lf)      ,[DAT_INIC_REPORTE]#(lf)      ,[QTD_SEGS_INIC_REPORTE]#(lf)      ,[DAT_FIM_REPORTE]#(lf)      ,[QTD_SEGS_FIM_REPORTE]#(lf)      ,[QTD_TEMPO_REPORTE]#(lf)      ,[QTD_TEMPO_EXTRA]#(lf)      ,[QTD_TEMPO_PARADA]#(lf)      ,[COD_EQUIPE]#(lf)      ,[QTD_TEMPO_MOD]#(lf)      ,[COD_MODEL_TURNO]#(lf)      ,[NUM_TURNO]#(lf)      ,[DAT_ULT_ATUALIZ]#(lf)      ,[HRA_ULT_ATUALIZ]#(lf)      ,[COD_USUAR_ULT_ATUALIZ]#(lf)      ,[VAL_REFER_INIC_REP]#(lf)      ,[VAL_REFER_FIM_REP]#(lf)      ,A.[COD_OPERADOR]#(lf)      ,[NUM_CONTADOR_INIC]#(lf)      ,[NUM_CONTADOR_FIM]#(lf)      ,A.[NR_REPORTE]#(lf)      ,O.[it-codigo]#(lf)      ,FAO.VALOR_HORA#(lf)      ,FAO.VALOR_HORA_EXTRA#(lf)      ,FAO.VALOR_HORA_FERIADO"]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"VAL_REFER_INIC_REP", type text}, {"VAL_REFER_FIM_REP", type text}, {"NR_ORD_PRODU", type text}, {"DAT_INIC_REPORTE", type date}, {"DAT_FIM_REPORTE", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

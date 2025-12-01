@@ -1,0 +1,14 @@
+expression Servidor = "10.105.40.196\POWERBI" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 0d11ee24-f53d-4ada-8279-6cfdfbd2a25f
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
+expression Banco = "idba_komatsu" meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: 6c8d4798-5770-43d3-b492-791d4b8daf8d
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+

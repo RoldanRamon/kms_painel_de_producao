@@ -1,0 +1,471 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "124cad8498df9ad76a1e",
+  "position": {
+    "x": 0,
+    "y": 88.75,
+    "z": 1000,
+    "height": 315,
+    "width": 1280,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dOrdem"
+                    }
+                  },
+                  "Property": "OP Nivel 1"
+                }
+              },
+              "queryRef": "dOrdem.OP Nivel 1",
+              "nativeQueryRef": "Ordem Pai",
+              "displayName": "Ordem Pai"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dOrdem"
+                    }
+                  },
+                  "Property": "EQ"
+                }
+              },
+              "queryRef": "dOrdem.EQ",
+              "nativeQueryRef": "EQ"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "xModelosPivato"
+                    }
+                  },
+                  "Property": "Customers"
+                }
+              },
+              "queryRef": "xModelosPivato.Customers",
+              "nativeQueryRef": "Customers"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "xModelosPivato"
+                    }
+                  },
+                  "Property": "Model"
+                }
+              },
+              "queryRef": "xModelosPivato.Model",
+              "nativeQueryRef": "Model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "xModelosPivato"
+                    }
+                  },
+                  "Property": "Chassi"
+                }
+              },
+              "queryRef": "xModelosPivato.Chassi",
+              "nativeQueryRef": "Chassi"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Qtde Reserva"
+                }
+              },
+              "queryRef": "_Medidas.Qtde Reserva",
+              "nativeQueryRef": "Qtde Itens Reserva",
+              "displayName": "Qtde Itens Reserva"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Qtde Atendida Reserva"
+                }
+              },
+              "queryRef": "_Medidas.Qtde Atendida Reserva",
+              "nativeQueryRef": "Qtde Atendida",
+              "displayName": "Qtde Atendida"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Atendido Reserva"
+                }
+              },
+              "queryRef": "_Medidas.% Atendido Reserva",
+              "nativeQueryRef": "% Atendido",
+              "displayName": "% Atendido"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Qtde Alocada Reserva"
+                }
+              },
+              "queryRef": "_Medidas.Qtde Alocada Reserva",
+              "nativeQueryRef": "Alocadas",
+              "displayName": "Alocadas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Pendente"
+                }
+              },
+              "queryRef": "_Medidas.Qtde Itens Reserva",
+              "nativeQueryRef": "Pendente",
+              "displayName": "Pendente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fOrdem_Producao"
+                    }
+                  },
+                  "Property": "dt-inicio"
+                }
+              },
+              "queryRef": "fOrdem_Producao.dt-inicio",
+              "nativeQueryRef": "Início Previsto",
+              "displayName": "Início Previsto"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dOrdem"
+                  }
+                },
+                "Property": "OP Nivel 1"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "56.74999678864746D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dOrdem.OP Nivel 1"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "316.96823067604254D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "xModelosPivato.Customers"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120.25000637510627D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "xModelosPivato.Chassi"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "82.79086662930543D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Qtde Reserva"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.99998773846974D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Qtde Atendida Reserva"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84.75001443398172D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.% Atendido Reserva"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "79.27722982331136D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Qtde Alocada Reserva"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "68.75D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Qtde Itens Reserva"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fOrdem_Producao.dt-inicio"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130.64807867003753D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dOrdem.EQ"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "170.75000165058992D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "xModelosPivato.Model"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

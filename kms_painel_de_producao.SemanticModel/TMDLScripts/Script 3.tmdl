@@ -1,0 +1,165 @@
+createOrReplace
+
+	table fPedidoVenda
+		lineageTag: 2c9e382a-6a4b-4df7-a483-f618b9bba01c
+
+		column DIM_CLIENTE_ID
+			dataType: int64
+			formatString: 0
+			lineageTag: 73acf034-a5d9-413c-9466-4166f89df233
+			summarizeBy: count
+			sourceColumn: DIM_CLIENTE_ID
+
+			annotation SummarizationSetBy = Automatic
+
+		column DIM_REPRESENTANTE_ID
+			dataType: int64
+			formatString: 0
+			lineageTag: 8614fa49-4f4a-4ea9-ab65-d47e939d422c
+			summarizeBy: count
+			sourceColumn: DIM_REPRESENTANTE_ID
+
+			annotation SummarizationSetBy = Automatic
+
+		column DIM_ITEM_ID
+			dataType: string
+			lineageTag: d8600fd4-d60b-4009-af83-4e14318d744b
+			summarizeBy: none
+			sourceColumn: DIM_ITEM_ID
+
+			annotation SummarizationSetBy = Automatic
+
+		column NR_PEDIDO
+			dataType: string
+			lineageTag: e2a0ea56-abdb-4af8-8f89-52c8062e0357
+			summarizeBy: none
+			sourceColumn: NR_PEDIDO
+
+			annotation SummarizationSetBy = Automatic
+
+		column POS_PDV
+			dataType: string
+			lineageTag: 6ddcf0cc-5dec-4619-9197-1206afd0eb19
+			summarizeBy: none
+			sourceColumn: POS_PDV
+
+			annotation SummarizationSetBy = Automatic
+
+		column SITUACAO_PEDIDO =
+				
+				SWITCH(
+				        TRUE(),
+				        fPedidoVenda[DT_ENTREGA] >= TODAY() && fPedidoVenda[POS_PDV] <> "Atendido Total", "No Prazo",
+				        fPedidoVenda[DT_ENTREGA] < TODAY() && fPedidoVenda[POS_PDV] <> "Atendido Total", "Em Atraso",
+				        fPedidoVenda[POS_PDV] = "Atendido Total", "Atendido",
+				        BLANK()
+				)
+			lineageTag: e72f031f-d09a-4d7f-a5ba-e675eb12f306
+			summarizeBy: none
+
+			annotation SummarizationSetBy = Automatic
+
+		column NOME_ABREV_COD_CLIENTE
+			dataType: string
+			lineageTag: 7ffe7827-a5da-4bb4-ba24-0f60c2c58a88
+			summarizeBy: none
+			sourceColumn: NOME_ABREV_COD_CLIENTE
+
+			annotation SummarizationSetBy = Automatic
+
+		column NOME_ABREV
+			dataType: string
+			lineageTag: ee9a0234-add3-494d-9450-f8a569a72518
+			summarizeBy: none
+			sourceColumn: NOME_ABREV
+
+			annotation SummarizationSetBy = Automatic
+
+		column NR_PEDCLI
+			dataType: string
+			lineageTag: 0b315cff-8422-45f9-a6da-de6a89ea4477
+			summarizeBy: none
+			sourceColumn: NR_PEDCLI
+
+			annotation SummarizationSetBy = Automatic
+
+		column NR_SEQUENCIA
+			dataType: int64
+			formatString: 0
+			lineageTag: 83288fcd-515c-419e-b582-68424c4b324e
+			summarizeBy: sum
+			sourceColumn: NR_SEQUENCIA
+
+			annotation SummarizationSetBy = Automatic
+
+		column COD_MODELO
+			dataType: string
+			lineageTag: 3e431eeb-377d-4895-ba99-f7714b54390e
+			summarizeBy: none
+			sourceColumn: COD_MODELO
+
+			annotation SummarizationSetBy = Automatic
+
+		column VL_LIQ_IT
+			dataType: double
+			formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+			lineageTag: 391eb840-6f7e-46af-a617-4c068272201d
+			summarizeBy: sum
+			sourceColumn: VL_LIQ_IT
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		column NOTA_FISCAL
+			dataType: string
+			lineageTag: a40c7b69-1599-4e87-ab68-a196e99eb679
+			summarizeBy: none
+			sourceColumn: NOTA_FISCAL
+
+			annotation SummarizationSetBy = Automatic
+
+		column DATA_EMISSAO
+			dataType: dateTime
+			formatString: Short Date
+			lineageTag: 013cd798-35bd-431c-afdb-dfa0fdcb7b8f
+			summarizeBy: none
+			sourceColumn: DATA_EMISSAO
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation UnderlyingDateTimeDataType = Date
+
+		column DESCRICAO
+			dataType: string
+			lineageTag: da01c39f-2a48-4c33-934c-ca6d798932dc
+			summarizeBy: none
+			sourceColumn: DESCRICAO
+
+			annotation SummarizationSetBy = Automatic
+
+		column DT_ENTREGA
+			dataType: dateTime
+			formatString: Short Date
+			lineageTag: 977ba09c-c5b9-4cd0-9535-dd89d1c78fb4
+			summarizeBy: none
+			sourceColumn: DT_ENTREGA
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation UnderlyingDateTimeDataType = Date
+
+		partition fPedidoVenda = m
+			mode: import
+			source =
+					let
+					    Fonte = Sql.Database(Servidor, Banco, [Query="SELECT P.[NOME_ABREV]#(lf)      ,P.[NR_PEDCLI]#(lf)      ,P.[NR_SEQUENCIA]#(lf)      ,P.[COD_MODELO]#(lf)      ,P.[DIM_ITEM_ID]#(lf)      ,P.[NR_PEDIDO]#(lf)      ,P.[VL_LIQ_IT]#(lf)      ,P.[NOTA_FISCAL]#(lf)      ,P.[DATA_EMISSAO]#(lf)      ,P.[DIM_REPRESENTANTE_ID]#(lf)      ,P.[DIM_CLIENTE_ID]#(lf)      ,P.[DESCRICAO]#(lf)      ,CONCAT(C.DIM_CLIENTE_ID,' - ', C.CLIENTE) AS NOME_ABREV_COD_CLIENTE#(lf)      ,PD.[POS_PDV]#(lf)      ,PD.[DT_ENTREGA]#(lf)  FROM [idba_komatsu].[dbo].[FATO_PEDIDO_ITEM_MAQ] AS P#(lf)  left join DIM_CLIENTE_BI as C ON C.DIM_CLIENTE_ID = P.DIM_CLIENTE_ID#(lf)  left join FATO_PEDIDO_BI as PD ON PD.NR_PEDIDO = P.NR_PEDIDO#(lf)  WHERE P.[DIM_ITEM_ID] like 'EQ%'#(lf)"]),
+					    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([POS_PDV] = "Aberto          " or [POS_PDV] = "Atendido Total  ")),
+					    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"DATA_EMISSAO", type date}, {"DT_ENTREGA", type date}, {"NR_PEDIDO", type text}})
+					in
+					    #"Tipo Alterado"
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navegação
+

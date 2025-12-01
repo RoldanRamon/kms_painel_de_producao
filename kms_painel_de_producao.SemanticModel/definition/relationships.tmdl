@@ -1,0 +1,49 @@
+relationship 237fbbac-c67f-d175-34d8-d4113de786a4
+	fromColumn: fReservas.nr-ord-produ
+	toColumn: dOrdem.nr-ord-produ
+
+relationship 5a1bf220-f415-f047-8af1-ce20587dfb3b
+	crossFilteringBehavior: bothDirections
+	fromColumn: dOrdem.'OP Nivel 1'
+	toColumn: fOrdem_Producao.nr-ord-produ
+
+relationship d1490cc5-b24f-0005-36eb-cdfd1143f89c
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: zReservasNivel3.ID_OP_PAI_NIVEL3
+	toColumn: fReservas.ID_OP_PAI_NIVEL3
+
+relationship ea351982-d9b1-1e92-afbb-2d87d684d092
+	fromColumn: fOrdem_Producao.dt-inicio
+	toColumn: dCalendario.Date
+
+relationship 8c7df1a3-147f-f06a-fbac-c3a466d490f7
+	fromColumn: fApontamento.NR_ORD_PRODU
+	toColumn: fOrdem_Producao.nr-ord-produ
+
+relationship aff7bba4-cb5b-7d13-44c6-2cd2592c6c62
+	fromColumn: fApontamentoOperador.COD_OPERADOR
+	toColumn: dOperador.COD_OPERADOR
+
+relationship 290d76d4-7dad-0e32-0e71-11b57ff2ab5a
+	fromColumn: fApontamentoOperador.DATA_REPORTE
+	toColumn: dCalendario.Date
+
+relationship 55bca950-7987-cc8f-f4d8-5ee2b896f34f
+	isActive: false
+	fromColumn: fApontamentoOperador.NR_ORD_PRODU
+	toColumn: fOrdem_Producao.nr-ord-produ
+
+relationship d71db351-f1e3-266e-f84a-9c1f68d048d0
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: fApontamento.NR_ORD_PRODU
+	toColumn: fApontamentoOperador.NR_ORD_PRODU
+
+relationship 241ecf6f-081e-9fab-e44d-9edac39a6450
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: dOrdem.EQ
+	toColumn: xModelosPivato.EQF
+

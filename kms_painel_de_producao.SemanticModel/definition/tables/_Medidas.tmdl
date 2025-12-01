@@ -1,0 +1,165 @@
+table _Medidas
+	lineageTag: 05ea1183-fca1-4ad8-bfd9-ec2b682fa0f1
+
+	measure 'Qtde Reserva' = ```
+			
+			IF(
+			   ISINSCOPE(zReservasNivel3[DESC_ITEM_2]),
+			   SUMX(zReservasNivel3,zReservasNivel3[quant-orig]),
+			   SUMX(fReservas, fReservas[quant-orig])
+			)
+			
+			```
+		lineageTag: df921262-d156-46c0-b993-16bb14c5928b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtde Atendida Reserva' =
+			
+			IF(
+			    ISINSCOPE(zReservasNivel3[DESC_ITEM_2]),
+			    SUMX(zReservasNivel3,zReservasNivel3[quant-atend]),
+			    --SUMX(fReservas, fReservas[quant-atend])
+			    SUMX(fReservas, fReservas[QtdeAtendida])
+			)
+		lineageTag: 3122efba-12b5-4993-b8bc-7c483d6f6e27
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Atendido Reserva' =
+			
+			IF(
+			    ISINSCOPE(zReservasNivel3[DESC_ITEM_2]),
+			    AVERAGEX(zReservasNivel3,zReservasNivel3[% Atendido]),
+			    DIVIDE( [Qtde Atendida Reserva] , [Qtde Reserva] ,   0)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a3ef703a-3b5f-402a-a034-95c2999171af
+
+	measure 'Qtde Alocada Reserva' = ```
+			
+			IF(
+			    ISINSCOPE(zReservasNivel3[DESC_ITEM_2]),
+			    SUMX(zReservasNivel3, zReservasNivel3[quant-aloc]),
+			    SUMX(fReservas, fReservas[quant-aloc])
+			)
+			
+			
+			```
+		lineageTag: 695cb9ef-38c6-4441-a986-3be21474405a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Pendente = [Qtde Reserva] - [Qtde Atendida Reserva]
+		formatString: #,0
+		lineageTag: 5fe33d98-a7d3-4dab-a711-c4e0066d8ed2
+
+	measure 'Inicio Real' = MIN(fApontamento[DAT_INIC_REPORTE])
+		formatString: Short Date
+		lineageTag: e71b800a-6e97-403d-8c23-32629495b367
+
+	measure 'Qtde Kits / Serviços' = MIN(fOrdem_Producao[qtde-kits])
+		formatString: 0
+		lineageTag: 4253dc08-1f9a-436d-813e-388352deb2fb
+
+	measure 'Total de Horas Ord' =
+			
+			[Total Horas Normais Ord] + [Total Horas Extras Ord] + [Total Horas Feriado Ord]
+		lineageTag: c9d1f8bf-4e12-4750-9900-f4604ad42a00
+
+	measure 'Total Horas Normais Ord' =
+			
+			CALCULATE(
+			    SUMX(fApontamentoOperador, fApontamentoOperador[Horas_Normais_Decimal]),
+			    USERELATIONSHIP(fApontamentoOperador[NR_ORD_PRODU], fOrdem_Producao[nr-ord-produ]))
+		lineageTag: 121e67fb-b1f4-4c70-90e2-ab5179f66004
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Horas Extras Ord' =
+			
+			CALCULATE(
+			    SUMX(fApontamentoOperador, fApontamentoOperador[Horas_Extra_Decimal]),
+			    USERELATIONSHIP(fApontamentoOperador[NR_ORD_PRODU], fOrdem_Producao[nr-ord-produ]))
+		lineageTag: 3e717bcc-f8a5-482c-b6c0-2277c87bbadc
+
+	measure 'Total Horas Feriado Ord' =
+			
+			CALCULATE(
+			    SUMX(fApontamentoOperador, fApontamentoOperador[Horas_Feriado_Decimal]),
+			    USERELATIONSHIP(fApontamentoOperador[NR_ORD_PRODU], fOrdem_Producao[nr-ord-produ]))
+		lineageTag: 9aa8a671-6283-43bc-9e0c-982f524a2b75
+
+	measure 'Status Ordem' =
+			
+			IF(
+			    [Inicio Real] <> BLANK(),
+			    [Inicio Real] - MIN(fOrdem_Producao[dt-inicio]),
+			    TODAY() - MIN(fOrdem_Producao[dt-inicio])
+			    ) * 1
+		formatString: #,0
+		lineageTag: dc9eb177-e8f2-43fc-8d39-15cf3d4ddbae
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Início Previsto' = MIN(fOrdem_Producao[dt-inicio])
+		formatString: Short Date
+		lineageTag: 3cb42305-107c-4b1c-b355-b55be329095d
+
+	measure 'Dias De Atividades' =
+			
+			IF([Inicio Real] = BLANK(), BLANK(), TODAY() - [Inicio Real] ) * 1
+		formatString: #,0
+		lineageTag: 8e0822c8-0e79-41c0-9a4b-d7282827b149
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Tempo Total (hs)' = SUM(fOrdem_Producao[tempo-pad-operac])
+		lineageTag: b8916232-f047-46b5-b843-db38964d10d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Realizado' =
+			
+			DIVIDE([Total de Horas Ord] , [Tempo Total (hs)],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fd098aad-9d02-4894-ae95-68ecc5790ac1
+
+	measure 'Data Entrega' = MIN(fOrdem_Producao[dt-termino])
+		formatString: Short Date
+		lineageTag: a42a2618-cf8f-4956-90b7-18316dc7a50b
+
+	measure 'Dias para Entrega' = (TODAY() - [Data Entrega]) * 1
+		formatString: #,0
+		lineageTag: 7ab96246-8774-440a-88ba-89e9bbfdbcaa
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Qtde Realizada' = SUM(fApontamento[QTD_OPERAC_REPTDA])
+		formatString: #,0
+		lineageTag: 450f50ec-5f98-4faf-b17e-edfa14ee7779
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '% Realizado (Kits)' =
+			
+			DIVIDE([Qtde Kits / Serviços], [Qtde Realizada], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 219b17ae-f4c7-4bca-9d55-b6ac2d92cf2f
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: 804cd810-c8c8-4bca-a071-f1f3c22634e1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = {1}
+
+	annotation PBI_Id = fbf97be5e8a8405cb4a21bd43158e24f
+

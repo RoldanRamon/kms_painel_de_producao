@@ -1,0 +1,272 @@
+table dCalendario
+	lineageTag: bd6815c4-a86e-43fb-bb79-c5575e7fd260
+
+	column Date
+		formatString: Short Date
+		lineageTag: dd97feb5-bd0f-4848-bb11-a76844e4c39d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"dCalendario","TableItemName":"Date Mes (compartimentos)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Ano
+		formatString: 0
+		lineageTag: fa549e5e-389f-482c-9718-271c30d339e9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Anomês nome'
+		lineageTag: ef03a6fa-b75d-4efb-9a16-a5970dc89951
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Anomês nome]
+		sortByColumn: 'Date Mes (compartimentos)'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anomês
+		lineageTag: 9479e765-bc2e-41c2-8e49-3d733fd3eb01
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Anomês]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trim num'
+		formatString: 0
+		lineageTag: 744acd63-f51b-4164-8f0a-f83e27199779
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Trim num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trim nome'
+		lineageTag: bf4863f5-14e2-404f-b9b4-6984d69a18c0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trim nome]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trim nome T'
+		lineageTag: e12cfd68-bc83-4e83-81ba-7ce6bc345fd8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trim nome T]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês num'
+		formatString: 0
+		lineageTag: ac72b036-18f6-41e6-b97f-a4dd5754717c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mês num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês nome'
+		lineageTag: bd8fdb94-4d78-4a0b-a401-eff86cfaef1a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês nome]
+		sortByColumn: 'Mês num'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		formatString: 0
+		lineageTag: 6c791b5b-9ffe-47fa-a74a-3825efe62512
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diadasemana
+		formatString: 0
+		lineageTag: d3083156-de20-473a-b721-530397d4e339
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Diadasemana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana num'
+		formatString: 0
+		lineageTag: 0f5586c7-97f7-4848-92e3-a9e69c1a590c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Semana num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diadetrabalho
+		lineageTag: 33e39773-caf9-4d68-9874-d9b299b98de3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Diadetrabalho]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano atual'
+		lineageTag: 670969f4-0277-4817-8e07-484b6270eb32
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano atual]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês atual'
+		lineageTag: bf21b1c7-a3c8-4ef3-8f5f-8be5c15f1fda
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês atual]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia atual'
+		lineageTag: 77744829-be71-438c-9be8-ae88fbca8864
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia atual]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano móvel'
+		formatString: 0
+		lineageTag: 9ab95e80-cf36-4669-b53c-e0e6842fccda
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano móvel]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trim. móvel'
+		formatString: 0
+		lineageTag: 653b3d31-d59b-42ec-bae5-01ebae56c098
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Trim. móvel]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês móvel'
+		formatString: 0
+		lineageTag: c60a8345-c6d9-40a6-84cf-3e9f20009f2a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mês móvel]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana móvel'
+		formatString: 0
+		lineageTag: 3d0ec21a-a3b7-409a-b152-a1b0372ead40
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Semana móvel]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia movel'
+		formatString: 0
+		lineageTag: 31497f8e-9b4d-40c9-96de-1f6e25a15db5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dia movel]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Util' =
+			
+			IF(
+			    WEEKDAY(dCalendario[Date]) = 1 || WEEKDAY(dCalendario[Date]) = 7, 0, 1)
+		formatString: 0
+		lineageTag: 881533f7-a8cc-4daf-aab2-50b9d07b98f8
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Mes (compartimentos)' =
+			IF(
+				ISBLANK('dCalendario'[Date]),
+				BLANK(),
+				DATE(
+					YEAR('dCalendario'[Date]),
+					1 + (MONTH('dCalendario'[Date]) - 1),
+					1
+				)
+			)
+		formatString: mmmm" de "yyyy
+		lineageTag: 62510559-4163-4894-9fae-3a0601efc6c4
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "dCalendario"
+				          }
+				        },
+				        "Property": "Date"
+				      }
+				    }
+				  ],
+				  "binningMetadata": {
+				    "binSize": {
+				      "value": 1.0,
+				      "unit": 6
+				    }
+				  }
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"d","Entity":"dCalendario"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Date"}}],"BinItem":{"Expression":{"Floor":{"Expression":{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Date"}},"Size":1.0,"TimeUnit":2}}}}
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition dCalendario = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+					CALENDAR(
+				    DATE(2020,01,01), // Data inicial
+				    MAX(fOrdem_Producao[dt-termino])),
+				    "Ano" , YEAR ( [Date] ),
+				    "Anomês nome", FORMAT ( [Date], "mmm/yy" ),
+				    "Anomês" , FORMAT([Date],"yyyy/mm"),
+				    "Trim num" , QUARTER([Date]),
+				    "Trim nome", FORMAT ([Date], "\Qq" ),
+				    "Trim nome T", "T"&QUARTER([Date]) ,
+				    "Mês num" , MONTH ( [Date] ),
+				    "Mês nome", FORMAT ( [Date], "mmm" ),
+				    "Dia" , DAY([Date]),
+				    "Diadasemana",WEEKDAY([Date],1),
+				    "Semana num",WEEKDAY([Date]),
+				    "Diadetrabalho", IF(WEEKDAY([Date],2)=1||WEEKDAY([Date],2)=7,"N","S"),
+				    "Ano atual" , IF(YEAR([Date])=YEAR(TODAY()),"S","N"),
+				    "Mês atual" , IF(YEAR([Date])=YEAR(TODAY()) && MONTH([Date])=MONTH(TODAY()),"S","N"),
+				    "Dia atual" , IF(YEAR([Date])=YEAR(TODAY()) && MONTH([Date])=MONTH(TODAY()) && DAY([Date])=DAY(TODAY()),"S","N"),
+				    "Ano móvel" , DATEDIFF(TODAY(),[Date],YEAR),
+				    "Trim. móvel",DATEDIFF(TODAY(),[Date],QUARTER),
+				    "Mês móvel",DATEDIFF(TODAY(),[Date],MONTH),
+				    "Semana móvel",DATEDIFF(TODAY(),[Date],WEEK),
+				    "Dia movel",DATEDIFF(TODAY(),[Date],DAY)
+				)
+
+	annotation PBI_Id = 07d1b10df9c644f9a55dd07fb812c11b
+

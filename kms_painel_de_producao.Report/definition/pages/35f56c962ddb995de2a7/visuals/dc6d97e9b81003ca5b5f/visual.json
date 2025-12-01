@@ -1,0 +1,494 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.3.0/schema.json",
+  "name": "dc6d97e9b81003ca5b5f",
+  "position": {
+    "x": 0,
+    "y": 404.28571428571433,
+    "z": 2000,
+    "height": 315.71428571428572,
+    "width": 1210,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dOrdem"
+                    }
+                  },
+                  "Property": "OP Nivel 1"
+                }
+              },
+              "queryRef": "dOrdem.OP Nivel 1",
+              "nativeQueryRef": "Ordem Pai",
+              "displayName": "Ordem Pai"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Inicio Real"
+                }
+              },
+              "queryRef": "_Medidas.Inicio Real",
+              "nativeQueryRef": "Inicio Real"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Status Ordem"
+                }
+              },
+              "queryRef": "_Medidas.Status Ordem",
+              "nativeQueryRef": "Status Ordem"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Qtde Kits / Serviços"
+                }
+              },
+              "queryRef": "_Medidas.Qtde Kits / Serviços",
+              "nativeQueryRef": "Qtde Kits / Serviços"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Qtde Realizada"
+                }
+              },
+              "queryRef": "_Medidas.Qtde Realizada",
+              "nativeQueryRef": "Qtde Realizada"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Realizado (Kits)"
+                }
+              },
+              "queryRef": "_Medidas.% Realizado (Kits)",
+              "nativeQueryRef": "% Realizado (Kits)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Tempo Total (hs)"
+                }
+              },
+              "queryRef": "_Medidas.Tempo Total (hs)",
+              "nativeQueryRef": "Tempo Total (hs)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Total de Horas Ord"
+                }
+              },
+              "queryRef": "_Medidas.Total de Horas Ord",
+              "nativeQueryRef": "Tempo Realizado (hs)",
+              "displayName": "Tempo Realizado (hs)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Realizado"
+                }
+              },
+              "queryRef": "_Medidas.% Realizado",
+              "nativeQueryRef": "% Realizado"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Dias De Atividades"
+                }
+              },
+              "queryRef": "_Medidas.Dias De Atividades",
+              "nativeQueryRef": "Dias De Atividades"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Dias para Entrega"
+                }
+              },
+              "queryRef": "_Medidas.Dias para Entrega",
+              "nativeQueryRef": "Dias para Entrega"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Data Entrega"
+                }
+              },
+              "queryRef": "_Medidas.Data Entrega",
+              "nativeQueryRef": "Data Entrega"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Dias De Atividades"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "53.75000405311507D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dOrdem.OP Nivel 1"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "53.75D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Status Ordem"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.99998611562042D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Qtde Kits / Serviços"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76.75000978992838D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Qtde Realizada"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80.99998611562042D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.% Realizado (Kits)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "72.85714285714286D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Tempo Total (hs)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95.99998338760561D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Total de Horas Ord"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "85.75002416098673D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.% Realizado"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.5D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Dias De Atividades"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "69.24999463813992D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Dias para Entrega"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83.49997665141885D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Data Entrega"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "93.50001652628393D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Inicio Real"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,137 @@
+table dOperador
+	lineageTag: f9ed1e55-18dd-469c-b23c-cee97457c55b
+
+	column COD_OPERADOR
+		dataType: string
+		lineageTag: 07af632a-469c-4e89-9bd1-d647cfc05e59
+		summarizeBy: none
+		sourceColumn: COD_OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOM_OPERADOR
+		dataType: string
+		lineageTag: 1d48a5e7-d5c8-42d5-bcc7-c5127124c138
+		summarizeBy: none
+		sourceColumn: NOM_OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_AREA_PRODUC
+		dataType: string
+		lineageTag: 35507719-5f44-4dca-b95d-392ff838c6b8
+		summarizeBy: none
+		sourceColumn: COD_AREA_PRODUC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_TURNO
+		dataType: int64
+		formatString: 0
+		lineageTag: e137d47f-cd97-498d-b3f5-11b266b77338
+		summarizeBy: none
+		sourceColumn: NUM_TURNO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_MOB_DIR
+		dataType: string
+		lineageTag: 214a2b56-4fce-49ff-9d71-2d5be67563e0
+		summarizeBy: none
+		sourceColumn: CD_MOB_DIR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_INIC_VALID
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c8a5950c-245c-4e3e-a4a0-81119471205e
+		summarizeBy: none
+		sourceColumn: DAT_INIC_VALID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAT_FIM_VALID
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2bb6720a-d749-49a1-9157-63925ded1099
+		summarizeBy: none
+		sourceColumn: DAT_FIM_VALID
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_ID_OPERADOR
+		dataType: int64
+		formatString: 0
+		lineageTag: f477dc59-5373-4058-8f51-fbe1f84c58cc
+		summarizeBy: none
+		sourceColumn: NUM_ID_OPERADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD_CALEND
+		dataType: string
+		lineageTag: 1d49f4c2-d2be-4207-ad47-f2655dfec543
+		summarizeBy: none
+		sourceColumn: CD_CALEND
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_MODEL_TURNO
+		dataType: string
+		lineageTag: e00d9c91-398d-41b7-a5d1-6f3e092ff35c
+		summarizeBy: none
+		sourceColumn: COD_MODEL_TURNO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOME_ABREV
+		dataType: string
+		lineageTag: 4b0645d4-28fe-486e-b06f-532f18c7f83d
+		summarizeBy: none
+		sourceColumn: NOME_ABREV
+
+		annotation SummarizationSetBy = Automatic
+
+	column Equipe
+		dataType: string
+		lineageTag: 0b6200e7-5c1d-4c51-8e41-f7be2a5d018e
+		summarizeBy: none
+		sourceColumn: Equipe
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_EQUIPE
+		dataType: string
+		lineageTag: fda12fa1-3cd5-4e2f-a966-f215304021b7
+		summarizeBy: none
+		sourceColumn: COD_EQUIPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_FORNECEDOR =
+			
+			VAR vEquipe = [Equipe]
+			RETURN
+			CALCULATE( MAX(dOperador[COD_EQUIPE]) , ALLEXCEPT(dOperador, dOperador[Equipe]))
+		lineageTag: 4230f49f-41a2-45f2-8a5b-f030ab2fc0a1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dOperador = m
+		mode: import
+		queryGroup: DIM
+		source =
+				let
+				    Fonte = Sql.Database(Servidor, Banco, [Query="SELECT [COD_OPERADOR]#(lf)      ,[NOM_OPERADOR]#(lf)      ,[COD_AREA_PRODUC]#(lf)      ,[NUM_TURNO]#(lf)      ,[CD_MOB_DIR]#(lf)      ,[DAT_INIC_VALID]#(lf)      ,[DAT_FIM_VALID]#(lf)      ,[NUM_ID_OPERADOR]#(lf)      ,[CD_CALEND]#(lf)      ,[COD_MODEL_TURNO]#(lf)      ,[COD_EQUIPE]#(lf)  FROM [idba_komatsu].[dbo].[DIM_ORDEM_OPERADOR]"]),
+				    #"Texto Inserido Antes do Delimitador" = Table.AddColumn(Fonte, "NOME_ABREV", each Text.BeforeDelimiter([NOM_OPERADOR], " ", 1), type text),
+				    #"Primeiros Caracteres Inseridos" = Table.AddColumn(#"Texto Inserido Antes do Delimitador", "Equipe", each Text.Start([COD_OPERADOR], 5), type text),
+				    #"Linhas Classificadas" = Table.Sort(#"Primeiros Caracteres Inseridos",{{"COD_OPERADOR", Order.Ascending}})
+				in
+				    #"Linhas Classificadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

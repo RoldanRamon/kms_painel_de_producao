@@ -1,0 +1,198 @@
+table zReservasNivel3
+	lineageTag: 3fa40c5b-787c-484f-90ed-86a48cb92552
+
+	column nr-ord-produ
+		lineageTag: 73e451e3-d708-450f-b43c-45c6d0a7a83e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fReservas[nr-ord-produ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIM_ITEM_ID
+		lineageTag: cd41738c-e065-430d-8703-80e1dab254a9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fReservas[DIM_ITEM_ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column quant-atend
+		lineageTag: 1a910226-daf4-4702-acd8-66a01f5ddd3d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: fReservas[quant-atend]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quant-requis
+		lineageTag: 394ac07b-d012-462d-b9cf-36ed49236beb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: fReservas[quant-requis]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estado
+		formatString: 0
+		lineageTag: a68b41e0-da61-4e4c-9f5e-a9733a6f281c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: fReservas[estado]
+
+		annotation SummarizationSetBy = Automatic
+
+	column quant-aloc
+		lineageTag: d7422d3f-e8f1-444a-aaff-3f541f3e0b5d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: fReservas[quant-aloc]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cod-estabel
+		lineageTag: bcd90307-ad80-4a7f-a8a7-9097225077b9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fReservas[cod-estabel]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_ITEM_2
+		lineageTag: db600a34-8b75-4e00-91d4-c139605381a4
+		summarizeBy: none
+		sourceColumn: fReservas[DESC_ITEM]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALDO_ATENDER
+		lineageTag: 8972bc59-f18c-4a30-813a-b11c65091f8c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: fReservas[SALDO_ATENDER]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% Alocado'
+		lineageTag: 20ab5d28-1de9-408d-ac9f-189ce06b43a1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: fReservas[% Alocado]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% Atendido'
+		lineageTag: 84ca66a5-3283-4adc-b427-3d0fe66b3a3b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: fReservas[% Atendido]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Situação Alocado'
+		lineageTag: ebc0c3b6-68bb-4c26-9382-e537416f769e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fReservas[Situação Alocado]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação Atendido'
+		lineageTag: 70f951c3-6e1e-4e0e-af41-2c77ba0e54cd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fReservas[Situação Atendido]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valida Nivel 2'
+		lineageTag: b6a9ddd7-ec6f-4448-995d-4a98bff4861b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fReservas[Valida Nivel 2]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_PAI
+		lineageTag: a5b62134-ba3d-434a-9a26-f3ba2dab9164
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fReservas[ITEM_PAI]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_OP_PAI_NIVEL3 =
+			
+			zReservasNivel3[OP NIVEL 3] & zReservasNivel3[ITEM_PAI]
+		lineageTag: af5b826a-37a4-468e-b87d-2d0e01fcef73
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OP NIVEL 3'
+		lineageTag: 85f4cf28-1b8f-421b-9185-887d3a8844ae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fReservas[OP NIVEL 3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column quant-orig
+		lineageTag: 76ec93f4-b5bb-45e2-91c7-6bc49f16f7de
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: fReservas[quant-orig]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID_ITEM_ESTAB
+		lineageTag: 684e0158-fcfc-473a-ba4f-2f95a8f874ca
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: fReservas[ID_ITEM_ESTAB]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition zReservasNivel3 = calculated
+		mode: import
+		source =
+				
+				CALCULATETABLE(
+				    SUMMARIZE(fReservas,
+				              fReservas[nr-ord-produ],
+				              fReservas[DESC_ITEM],
+				              fReservas[cod-estabel],
+				              fReservas[DIM_ITEM_ID],
+				              fReservas[% Alocado],
+				              fReservas[% Atendido],
+				              fReservas[quant-aloc],
+				              fReservas[Situação Alocado],
+				              fReservas[Situação Atendido],
+				              fReservas[Valida Nivel 2],
+				              fReservas[estado],
+				              fReservas[quant-atend],
+				              fReservas[quant-requis],
+				              fReservas[SALDO_ATENDER],
+				              --fReservas[Saldo Ordem],
+				              fReservas[ITEM_PAI],
+				              fReservas[OP NIVEL 3],
+				              fReservas[quant-orig],
+				              fReservas[ID_ITEM_ESTAB]),
+				    FILTER(fReservas, fReservas[OP NIVEL 3] <> BLANK() && fReservas[Valida Nivel 2] = "S"))
+
+	annotation PBI_Id = e07694e7f3e14d96a0b09a8edd503022
+

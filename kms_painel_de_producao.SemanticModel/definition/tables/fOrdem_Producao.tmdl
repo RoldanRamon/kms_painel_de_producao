@@ -1,0 +1,507 @@
+table fOrdem_Producao
+	lineageTag: c7fcd702-dd9b-481b-83d1-0ce13c5e63c9
+
+	column nr-ord-produ
+		dataType: string
+		lineageTag: b9c07343-e3fd-444c-b340-e016cba59d4e
+		summarizeBy: none
+		sourceColumn: nr-ord-produ
+		sortByColumn: dt-inicio
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column it-codigo
+		dataType: string
+		lineageTag: ab602463-85b9-438f-a294-cf041d9d3f94
+		summarizeBy: none
+		sourceColumn: it-codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt-ordem
+		dataType: double
+		lineageTag: 0466b07c-5d78-4f95-9df4-a1f6f4422741
+		summarizeBy: sum
+		sourceColumn: qt-ordem
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qt-produzida
+		dataType: double
+		lineageTag: b34dd652-d7a2-4a7f-90ac-ecdc27e94ba8
+		summarizeBy: sum
+		sourceColumn: qt-produzida
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column un
+		dataType: string
+		lineageTag: 80e8f3fd-f85b-4b59-b797-672762b9c186
+		summarizeBy: none
+		sourceColumn: un
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt-inicio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0122b74e-e8ce-455f-b7bf-43c8fb76c31d
+		summarizeBy: none
+		sourceColumn: dt-inicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dt-termino
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d456f438-68f7-4a32-bbc4-d8c62f11bdd7
+		summarizeBy: none
+		sourceColumn: dt-termino
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_estado
+		dataType: int64
+		formatString: 0
+		lineageTag: ba944b9e-878f-4b83-869c-ee5292e2ca26
+		summarizeBy: sum
+		sourceColumn: id_estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod-depos
+		dataType: string
+		lineageTag: 35af768f-bba5-4469-b5f5-946e7275fc58
+		summarizeBy: none
+		sourceColumn: cod-depos
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt-emissao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3a2683ba-fd92-4b1f-a80b-89e6f0b2331c
+		summarizeBy: none
+		sourceColumn: dt-emissao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column qt-reportada
+		dataType: double
+		lineageTag: 606c2925-f6bc-4a45-8ff6-e871013943c0
+		summarizeBy: sum
+		sourceColumn: qt-reportada
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column qt-requisita
+		dataType: double
+		lineageTag: 3beb3f1d-d9d5-4837-8575-74e70f61ccd5
+		summarizeBy: sum
+		sourceColumn: qt-requisita
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lote-serie
+		dataType: string
+		lineageTag: 5b053620-c1c6-4d73-94c5-1301a334861d
+		summarizeBy: none
+		sourceColumn: lote-serie
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod-estabel
+		dataType: string
+		lineageTag: b3ff7af1-df0f-4a6d-9f77-4dc705da05fe
+		summarizeBy: none
+		sourceColumn: cod-estabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column nr-pedido
+		dataType: string
+		lineageTag: 13c7655b-7889-490f-a3b5-15af2b864446
+		summarizeBy: none
+		sourceColumn: nr-pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column dt-orig
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3a411ea1-8578-4b0d-afa8-5f14f87fcd22
+		summarizeBy: none
+		sourceColumn: dt-orig
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column op_pai
+		dataType: string
+		lineageTag: 50f326d5-c8d7-402f-99a4-fdeef38d3134
+		summarizeBy: none
+		sourceColumn: op_pai
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome-abrev
+		dataType: string
+		lineageTag: 26aef9c1-d9d0-4ef6-84e0-5ac3ffebc3de
+		summarizeBy: none
+		sourceColumn: nome-abrev
+
+		annotation SummarizationSetBy = Automatic
+
+	column zDT_Pecas =
+			
+			VAR vDataOP =
+			    fOrdem_Producao[dt-inicio]
+			VAR vPastDate = vDataOP - 5
+			VAR vWeekendCount =
+			    CALCULATE (
+			        COUNTROWS ( dCalendario ),
+			        dCalendario[Date] >= vPastDate,
+			        dCalendario[Date] <= vDataOP,
+			        dCalendario[Dia Util] = 0
+			    )
+			VAR vResult = vPastDate - vWeekendCount
+			RETURN
+			    vResult
+		formatString: Short Date
+		lineageTag: c1cb02db-e34c-4a26-a2ee-916580e4a19c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dias_OP =
+			
+			DATEDIFF(fOrdem_Producao[dt-inicio] ,[dt-termino] ,DAY)
+		formatString: 0
+		lineageTag: b3c7ecdd-bff7-4273-a4c6-0901579ac0f3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: ee88baeb-7791-44b7-ad6e-ce1dd3c5e9ec
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column PATH = PATH(fOrdem_Producao[nr-ord-produ], fOrdem_Producao[op_pai])
+		lineageTag: f75f1280-fb50-48cf-9de4-a198c5143b83
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column op_pai_nivel1 = LEFT(fOrdem_Producao[PATH],6)
+		lineageTag: 9f133fba-f933-4b86-83c1-8b924b1500a8
+		summarizeBy: none
+		sortByColumn: dt-inicio
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Alocado' =
+			
+			LOOKUPVALUE(dOrdem[% Alocado Geral],dOrdem[nr-ord-produ],fOrdem_Producao[op_pai_nivel1])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d8f8b94c-fbce-4de7-988d-32ad3a4cf8af
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dias Peças' =
+			
+			DATEDIFF(TODAY(),fOrdem_Producao[zDT_Pecas] , DAY)
+		formatString: 0
+		lineageTag: bbf28c64-61c2-4064-a06c-4b17fa7e59dd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Atendido' =
+			
+			LOOKUPVALUE(dOrdem[% Atendido Geral],dOrdem[nr-ord-produ],fOrdem_Producao[op_pai_nivel1])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 487e2ad0-670e-4cf4-9d9c-ec2fa40c1a9e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação Alocado' =
+			
+			SWITCH(
+			    TRUE(),
+			    fOrdem_Producao[% Alocado] > 0 && fOrdem_Producao[% Alocado] < 1, "Alocado Parcial",
+			    fOrdem_Producao[% Alocado] >= 1, "Alocado Total",
+			    "Não Alocado")
+		lineageTag: 52ebc1ad-4107-4c1d-bd32-8a457cb0879d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Situação Atendimento' =
+			
+			SWITCH(
+			    TRUE(),
+			    fOrdem_Producao[% Atendido] > 0 && fOrdem_Producao[% Atendido] < 1, "Atendido Parcial",
+			    fOrdem_Producao[% Atendido] >= 1, "Atendido Total",
+			    "Não Atendido")
+		lineageTag: ed75fe79-d265-4d3f-a877-2b25f258b70f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_ENTREGA_PEDIDO =
+			
+			LOOKUPVALUE(fPedidoVenda[DT_ENTREGA],fPedidoVenda[NR_PEDIDO],fOrdem_Producao[nr-pedido])
+		formatString: Short Date
+		lineageTag: ccfa09dd-e29b-4986-8386-af84d9212fd7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITUACAO_ENTREGA_PEDIDO = ```
+			
+			VAR vDiasEntrega = 
+			DATEDIFF(TODAY(),fOrdem_Producao[DT_ENTREGA_PEDIDO],DAY)
+			
+			VAR vResult = 
+			SWITCH(
+			        TRUE(),
+			        fOrdem_Producao[estado] = "Terminada" || fOrdem_Producao[estado] = "Finalizada", BLANK(),
+			        fOrdem_Producao[DT_ENTREGA_PEDIDO] = BLANK(), "5. Sem Pedido Vinculado",
+			        vDiasEntrega <= 30, "1. De 0 a 30 Dias",
+			        vDiasEntrega > 30 && vDiasEntrega <= 60, "2. De 31 a 60 Dias",
+			        vDiasEntrega > 60 && vDiasEntrega <= 90, "3. De 61 a 90 Dias",
+			        vDiasEntrega > 90, "4. Maior que 90 Dias",
+			        "5. Sem Pedido Vinculado")
+			return
+			vResult
+			```
+		lineageTag: 1f730eeb-3ef6-4331-ab3d-7d92a33aabff
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITUACAO_TERMINO_OP = ```
+			
+			VAR vDiasEntrega = 
+			DATEDIFF(TODAY(),fOrdem_Producao[dt-termino],DAY)
+			
+			VAR vResult = 
+			SWITCH(
+			        TRUE(),
+			        fOrdem_Producao[estado] = "Terminada" || fOrdem_Producao[estado] = "Finalizada", BLANK(),
+			        vDiasEntrega < 0, "1. Em Atraso",
+			        vDiasEntrega <= 30, "2. De 0 a 30 Dias",
+			        vDiasEntrega > 30 && vDiasEntrega <= 60, "3. De 31 a 60 Dias",
+			        vDiasEntrega > 60 && vDiasEntrega <= 90, "4. De 61 a 90 Dias",
+			        vDiasEntrega > 90, "5. Maior que 90 Dias")
+			return
+			vResult
+			```
+		lineageTag: ac28ebed-d6e2-4e4d-b149-ad42a0b2374a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordernacao_op
+		dataType: string
+		lineageTag: c10160be-3ecd-4f5f-af62-1b8eed038446
+		summarizeBy: none
+		sourceColumn: ordernacao_op
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_MODELO
+		dataType: string
+		lineageTag: 48250590-6ac9-4439-8b55-ee97ecb7ba87
+		summarizeBy: none
+		sourceColumn: ITEM_MODELO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_INICIO_REPORTE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4fb00429-bc2f-4f50-9932-108e04521611
+		summarizeBy: none
+		sourceColumn: DT_INICIO_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_FIM_REPORTE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2b94b841-afd7-4716-a65b-0477601dec5c
+		summarizeBy: none
+		sourceColumn: DT_FIM_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DIAS_OP_REPORTE
+		dataType: int64
+		formatString: 0
+		lineageTag: 0128b02b-e643-4e2e-ba48-75fd6b3a6136
+		summarizeBy: sum
+		sourceColumn: DIAS_OP_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: int64
+		formatString: 0
+		lineageTag: c36afa09-422f-403d-a2c1-de6973b2414a
+		summarizeBy: sum
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_TERMINO_REPORTE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a74a51fd-337a-40fe-ab6e-c0acf4f3de58
+		summarizeBy: none
+		sourceColumn: DT_TERMINO_REPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DT_TERMINO_PERIODO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 50a00077-48c9-4e66-b667-e39d05a263a6
+		summarizeBy: none
+		sourceColumn: DT_TERMINO_PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DT_TERMINO_CONSOLIDADA
+		dataType: string
+		lineageTag: 8bdcf039-e4b4-4be1-ad6b-a4feaa61ab87
+		summarizeBy: none
+		sourceColumn: DT_TERMINO_CONSOLIDADA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_MEDIO
+		dataType: string
+		lineageTag: 91d0fbfc-5242-4d22-8f60-6e5efe2d2f22
+		summarizeBy: none
+		sourceColumn: ID_MEDIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Custo Medio' =
+			
+			RELATED(dPrecoMedio[CUSTO_MEDIO])
+		lineageTag: 3727db7a-bfc4-4f38-a020-457f30cb02cd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Ordem_Apontamentos =
+			
+			IF(
+			    [Total de Horas Ord] <> BLANK(),
+			    "Com Apontamento",
+			    "Sem Apontamento"
+			)
+		lineageTag: 2f002cda-2bf7-4666-930a-13190ffe9560
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column EQ =
+			
+			VAR _PrimDoisCaracteres = LEFT(fOrdem_Producao[it-codigo], 2)
+			VAR _ValidaEQ = IF(_PrimDoisCaracteres = "EQ", "sim","Nao")
+			VAR _Conta = IF(_ValidaEQ = "sim", fOrdem_Producao[it-codigo], BLANK())
+			RETURN _Conta
+		lineageTag: c7e88ca3-32c5-4026-b571-f9d258796b19
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtde-kits
+		dataType: int64
+		formatString: 0
+		lineageTag: 28ce2149-892f-4dcf-a317-0a6d77e7e8d1
+		summarizeBy: sum
+		sourceColumn: qtde-kits
+
+		annotation SummarizationSetBy = Automatic
+
+	column tempo-pad-operac
+		dataType: double
+		lineageTag: 77688e9a-c1c4-4841-9a8d-e2106d729bd9
+		summarizeBy: sum
+		sourceColumn: tempo-pad-operac
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fOrdem_Producao = m
+		mode: import
+		queryGroup: FATO
+		source =
+				let
+				    Fonte = Sql.Database(Servidor, Banco, [Query="SELECT [nr-ord-produ]#(lf)      ,[it-codigo]#(lf)      ,[qt-ordem]#(lf)      ,[qt-produzida]#(lf)      ,[un]#(lf)      ,[dt-inicio]#(lf)      ,[dt-termino]#(lf)      ,[estado]#(lf)      ,[cod-depos]#(lf)      ,[dt-emissao]#(lf)      ,[qt-reportada]#(lf)      ,[qt-requisita]#(lf)      ,[lote-serie]#(lf)      ,[cod-estabel]#(lf)      ,[nr-pedido]#(lf)      ,[dt-orig]#(lf)      ,[op_pai]#(lf)      ,[nome-abrev]#(lf)      ,[tipo]#(lf)      ,MIN(O.[qtde-kits]) as 'qtde-kits'#(lf)      ,MIN(O.[tempo-pad-operac]) as 'tempo-pad-operac'#(lf)      ,MIN(A.DAT_INIC_REPORTE) AS DT_INICIO_REPORTE#(lf)      ,MAX(A.DAT_INIC_REPORTE) AS DT_FIM_REPORTE#(lf)  FROM [idba_komatsu].[dbo].[FATO_ORDEM_PRODUCAO] AS O#(lf)  LEFT JOIN FATO_ORDEM_APONTAMENTO AS A ON A.NR_ORD_PRODU = o.[nr-ord-produ]#(lf)  GROUP BY [nr-ord-produ]#(lf)      ,[it-codigo]#(lf)      ,[qt-ordem]#(lf)      ,[qt-produzida]#(lf)      ,[un]#(lf)      ,[dt-inicio]#(lf)      ,[dt-termino]#(lf)      ,[estado]#(lf)      ,[cod-depos]#(lf)      ,[dt-emissao]#(lf)      ,[qt-reportada]#(lf)      ,[qt-requisita]#(lf)      ,[lote-serie]#(lf)      ,[cod-estabel]#(lf)      ,[nr-pedido]#(lf)      ,[dt-orig]#(lf)      ,[op_pai]#(lf)      ,[nome-abrev]#(lf)      ,[tipo]"]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"dt-inicio", type date}, {"dt-termino", type date}, {"dt-emissao", type date}, {"dt-orig", type date}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each [#"nr-ord-produ"] > 290000),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Linhas Filtradas", each [op_pai] > 290000 or [op_pai] = null),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Linhas Filtradas1",{{"estado", "id_estado"}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Colunas Renomeadas", "estado", each if [id_estado] = 1 then "Não iniciada" else if [id_estado] = 2 then "Liberada" else if [id_estado] = 3 then "Reservada" else if [id_estado] = 4 then "Separada" else if [id_estado] = 5 then "Requisitada" else if [id_estado] = 6 then "Iniciada" else if [id_estado] = 7 then "Finalizada" else if [id_estado] = 8 then "Terminada" else null),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"estado", type text}, {"nr-ord-produ", type text}, {"op_pai", type text}}),
+				    #"Linhas Filtradas2" = Table.SelectRows(#"Tipo Alterado1", each [op_pai] <> "291291"),
+				    #"Linhas Filtradas3" = Table.SelectRows(#"Linhas Filtradas2", each [op_pai] <> "291489"),
+				    #"Texto em Maiúscula" = Table.TransformColumns(#"Linhas Filtradas3",{{"it-codigo", Text.Upper, type text}}),
+				    #"Coluna Mesclada Inserida" = Table.AddColumn(#"Texto em Maiúscula", "ordernacao_op", each Text.Combine({Text.From([#"dt-inicio"], "pt-BR"), [#"nr-ord-produ"]}, ""), type text),
+				    #"Texto Inserido Antes do Delimitador" = Table.AddColumn(#"Coluna Mesclada Inserida", "ITEM_MODELO", each Text.BeforeDelimiter([#"it-codigo"], "-"), type text),
+				    #"Subtração da Data Inserida" = Table.AddColumn(#"Texto Inserido Antes do Delimitador", "DIAS_OP_REPORTE", each Duration.Days([DT_FIM_REPORTE] - [DT_INICIO_REPORTE]), Int64.Type),
+				    #"Texto em Maiúscula1" = Table.TransformColumns(#"Subtração da Data Inserida",{{"nome-abrev", Text.Upper, type text}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Texto em Maiúscula1", {"nr-ord-produ"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Duplicatas Removidas",{{"DT_FIM_REPORTE", type date}}),
+				    #"Fim do Mês Inserido" = Table.AddColumn(#"Tipo Alterado2", "Coluna1", each Date.EndOfMonth([DT_FIM_REPORTE]), type date),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Fim do Mês Inserido",{{"Coluna1", "DT_TERMINO_REPORTE"}}),
+				    #"Fim do Mês Inserido1" = Table.AddColumn(#"Colunas Renomeadas1", "DT_TERMINO_PERIODO", each Date.EndOfMonth([#"dt-termino"]), type date),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Fim do Mês Inserido1", "DT_TERMINO_CONSOLIDADA", each if [DT_TERMINO_REPORTE] <> null then [DT_TERMINO_REPORTE]  else [DT_TERMINO_PERIODO]),
+				    #"Coluna Mesclada Inserida1" = Table.AddColumn(#"Personalização Adicionada", "ID_MEDIO", each Text.Combine({Text.From([DT_TERMINO_CONSOLIDADA], "pt-BR"), [#"cod-estabel"], [#"it-codigo"]}, ""), type text),
+				    #"Linhas Filtradas4" = Table.SelectRows(#"Coluna Mesclada Inserida1", each [op_pai] <> "297413")
+				in
+				    #"Linhas Filtradas4"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+
